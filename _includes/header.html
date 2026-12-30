@@ -1,0 +1,6 @@
+<header class="top">
+  <a class="brand" href="{{ '/' | relative_url }}"><span>{% if site.brand_prefix %}{{ site.brand_prefix | escape }} {% endif %}<b>{{ site.brand_name | default: site.title | escape }}</b></span></a>
+  <span class="topnote">{{ site.topnote | escape }}</span>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="side">Chapters</button>
+  <button type="button" id="search-open" class="search-open">Search <kbd>/</kbd></button>
+</header>

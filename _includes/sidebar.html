@@ -1,0 +1,15 @@
+{% assign chapters = site.pages | where: "layout", "chapter" | sort: "nav_order" %}
+<nav aria-label="Chapters">
+  {% assign current_group = false %}
+  {% for p in chapters %}
+    {% if p.nav_group != current_group %}
+      {% unless forloop.first %}</div>{% endunless %}
+      {% assign current_group = p.nav_group %}
+      <div class="nav-group">
+      {% if p.nav_group %}<div>{{ p.nav_group | escape }}</div>{% endif %}
+    {% endif %}
+    <a{% if p.url == page.url %} aria-current="page"{% endif %} href="{{ p.url | relative_url }}"><span class="num">{% if p.nav_order < 10 %}0{% endif %}{{ p.nav_order }}</span>{{ p.nav_label | default: p.title | escape }}</a>
+    {% if forloop.last %}</div>{% endif %}
+  {% endfor %}
+</nav>
+<div class="asidefoot">{{ site.edition | escape }}<br>{{ site.edition_date | escape }}</div>

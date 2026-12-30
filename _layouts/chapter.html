@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<div class="shell">
+  <aside id="side">
+    {% include sidebar.html %}
+  </aside>
+
+  <main id="main">
+    {% assign chapters = site.pages | where: "layout", "chapter" %}
+    {% if page.nav_order %}
+    <div class="breadcrumbs"><a href="{{ '/' | relative_url }}">{{ site.breadcrumb_label | default: 'Handbook' }}</a> / Chapter {% if page.nav_order < 10 %}0{% endif %}{{ page.nav_order }} of {{ chapters.size }}</div>
+    {% endif %}
+
+    <div class="hero">
+      {% if page.overline %}<div class="overline">{{ page.overline | escape }}</div>{% endif %}
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.lede %}<p class="lede">{{ page.lede | escape }}</p>{% endif %}
+    </div>
+
+    <article>
+      {{ content }}
+    </article>
+
+    {% include pagination.html %}
+    {% include footer.html %}
+  </main>
+
+  <aside class="toc" id="toc">
+    <div>On this page</div>
+  </aside>
+</div>
