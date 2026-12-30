@@ -1,0 +1,15 @@
+title: Jekyll Document Theme
+description: A Jekyll theme for chaptered technical handbooks.
+lang: en
+remote_theme: thaolt/jekyll-document-theme
+
+url: https://thaolt.github.io
+baseurl: /jekyll-document-theme
+
+brand_prefix: Jekyll
+brand_name: Document Theme
+topnote: Chaptered docs · sidebar, search, code boxes
+edition: Theme documentation
+edition_date: Version 0.1.0
+footer_text: Jekyll Document Theme · Documentation site
+breadcrumb_label: Docs
