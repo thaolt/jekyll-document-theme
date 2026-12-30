@@ -2,10 +2,38 @@
 
 const menu = document.getElementById('menu');
 const side = document.getElementById('side');
-menu.addEventListener('click', () => {
-  const open = side.classList.toggle('open');
-  menu.setAttribute('aria-expanded', String(open));
-});
+if (menu && side) {
+  menu.addEventListener('click', () => {
+    const open = side.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close chapters' : 'Open chapters');
+    menu.title = open ? 'Close chapters' : 'Open chapters';
+  });
+}
+
+const themeSelect = document.getElementById('theme-select');
+if (themeSelect) {
+  const themeModes = ['system', 'light', 'dark'];
+
+  function setTheme(preference, persist = true) {
+    if (!themeModes.includes(preference)) preference = 'system';
+    document.documentElement.dataset.themePreference = preference;
+    if (preference === 'system') {
+      delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = preference;
+    }
+    if (persist) {
+      try {
+        localStorage.setItem('jekyll-document-theme', preference);
+      } catch {}
+    }
+    themeSelect.value = preference;
+  }
+
+  setTheme(document.documentElement.dataset.themePreference, false);
+  themeSelect.addEventListener('change', () => setTheme(themeSelect.value));
+}
 
 document.querySelectorAll('article pre').forEach(pre => {
   if (pre.closest('.codebox')) return;

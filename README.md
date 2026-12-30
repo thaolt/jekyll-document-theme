@@ -57,6 +57,6 @@ Pressing `/` or the Search button opens a dialog that searches chapter titles, l
 
 ## Styling
 
-The stylesheet is `assets/css/style.css`. Colors are CSS custom properties in `:root` (`--ink`, `--muted`, `--paper`, `--line`, `--accent`, and others), so you can retheme the site without editing the rules below them.
+The stylesheet is `assets/css/style.css`. Colors are CSS custom properties in `:root` (`--ink`, `--muted`, `--paper`, `--line`, `--accent`, and others), so you can retheme the site without editing the rules below them. The theme follows the visitor's system light/dark setting by default. The `Theme` dropdown lets visitors choose `System`, `Light`, or `Dark`, and remembers the selected preference in local storage.
 
 The stylesheet also includes classes for diagrams, metric tiles, download panels and demo mockups (`.diagram`, `.metrics`, `.downloads`, `.screen-mock`, and others) for use in raw HTML inside chapters.
